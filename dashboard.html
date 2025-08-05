@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard - PH Style</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Your CSS remains the same (unchanged) */
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+ 
+    body {
+      background: linear-gradient(to right, #fff9c4, #ffe082);
+      padding: 20px;
+      color: #333;
+      animation: fadeIn 1s ease-in;
+    }
+ 
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    .dashboard {
+      max-width: 1000px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+ 
+    .dashboard:hover {
+      transform: scale(1.01);
+    }
+ 
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #fdd835, #fbc02d);
+      padding: 20px;
+      border-radius: 15px;
+    }
+ 
+    .header h1 {
+      font-size: 32px;
+      color: #222;
+      animation: slideDown 1s ease;
+      margin-bottom: 8px;
+    }
+ 
+    .header p {
+      color: #555;
+      font-style: italic;
+    }
+ 
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+ 
+    .status {
+      background: #fff3e0;
+      color: #f57c00;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      font-weight: bold;
+      text-align: center;
+    }
+ 
+    .btn-section {
+      text-align: center;
+      margin: 20px 0;
+    }
+ 
+    .btn {
+      padding: 12px 25px;
+      margin: 8px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+ 
+    .btn-yellow { background: #fdd835; color: #333; }
+    .btn-yellow:hover { background: #fbc02d; transform: translateY(-3px); }
+ 
+    .btn-green { background: #7c8b33; color: #fff; }
+    .btn-green:hover { background: #647327; }
+ 
+    .btn-blue { background: #0077cc; color: #fff; }
+    .btn-blue:hover { background: #005fa3; }
+ 
+    .section {
+      margin-top: 30px;
+    }
+ 
+    .section h3 {
+      margin-bottom: 10px;
+      color: #444;
+      border-left: 4px solid #fdd835;
+      padding-left: 10px;
+    }
+ 
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+ 
+    .profile-card {
+      background: #fffde7;
+      border-left: 5px solid #fdd835;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+ 
+    .profile-card:hover {
+      transform: scale(1.03);
+      background: #fff59d;
+    }
+ 
+    .label {
+      display: block;
+      font-weight: 600;
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+ 
+    .value {
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+    }
+ 
+    .document-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+ 
+    .doc-card {
+      background: #fff9c4;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+ 
+    .doc-card h4 {
+      margin-bottom: 8px;
+      font-size: 18px;
+      color: #333;
+    }
+ 
+    .doc-card .status {
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 16px;
+    }
+ 
+    .doc-card .remarks {
+      font-size: 14px;
+      color: #555;
+      font-style: italic;
+    }
+ 
+    .doc-card.uploaded {
+      border-left: 5px solid #4caf50;
+    }
+ 
+    .doc-card.not-uploaded {
+      border-left: 5px solid #f44336;
+    }
+ 
+    .doc-card:hover {
+      transform: scale(1.02);
+      background: #fff59d;
+    }
+ 
+    .program-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+ 
+    .program-item {
+      background: linear-gradient(145deg, #fdd835, #fff9c4);
+      color: #333;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+ 
+    .program-item:hover {
+      transform: scale(1.05);
+      background: linear-gradient(145deg, #fff9c4, #fdd835);
+    }
+ 
+    .footer {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+ 
+    @media(max-width:768px) {
+      .dashboard { padding: 20px; }
+      .btn { width: 100%; margin: 10px 0; }
+      .header h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <div class="header">
+      <h1 id="welcomeMessage">Welcome!</h1>
+      <p>Aliaga National High School – Student Enrollment Dashboard</p>
+    </div>
+ 
+    <div class="status">Enrollment Status: <strong>Pending Verification</strong></div>
+ 
+    <div class="btn-section">
+      <button class="btn btn-yellow" onclick="window.location.href='enrollment-form.html'">Start Enrollment</button>
+      <button class="btn btn-green" onclick="toggleUpload()">Upload Requirement</button>
+      <button class="btn btn-blue">Download Enrollment Slip</button>
+      <button class="btn btn-blue" onclick="logout()">Log Out</button>
+    </div>
+ 
+    <!-- Upload Options -->
+    <div id="uploadOptions" style="display:none; text-align:center; margin-bottom:20px;">
+      <p>Select a requirement to upload:</p>
+      <button class="btn btn-yellow" onclick="triggerUpload('PSA Birth Certificate')">PSA Birth Certificate</button>
+      <button class="btn btn-yellow" onclick="triggerUpload('Form 138')">Form 138</button>
+      <button class="btn btn-yellow" onclick="triggerUpload('Good Moral Certificate')">Good Moral Certificate</button>
+      <button class="btn btn-yellow" onclick="triggerUpload('1x1 ID Photo')">1x1 ID Photo</button>
+      <input type="file" id="fileInput" style="display:none;" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFile(event)">
+    </div>
+ 
+    <div class="section">
+      <h3>📌 My Profile</h3>
+      <div class="profile-grid">
+        <div class="profile-card"><span class="label">👤 Name</span><span class="value" id="profileName">-</span></div>
+        <div class="profile-card"><span class="label">🎓 Grade Level</span><span class="value" id="profileGrade">-</span></div>
+        <div class="profile-card"><span class="label">🆔 LRN</span><span class="value" id="profileLRN">-</span></div>
+        <div class="profile-card"><span class="label">📧 Email</span><span class="value" id="profileEmail">-</span></div>
+        <div class="profile-card"><span class="label">📱 Contact No.</span><span class="value" id="profileContact">-</span></div>
+      </div>
+    </div>
+ 
+    <div class="section">
+      <h3>📁 Uploaded Documents</h3>
+      <div class="document-grid">
+        <div class="doc-card uploaded" id="doc-PSA Birth Certificate">
+          <h4>PSA Birth Certificate</h4>
+          <p class="status">❌ Not Uploaded </p>
+          <p class="remarks">Remarks: Verified and complete.</p>
+        </div>
+        <div class="doc-card not-uploaded" id="doc-Form 138">
+          <h4>Form 138</h4>
+          <p class="status">❌ Not Uploaded</p>
+          <p class="remarks">Remarks: Please upload your latest report card.</p>
+        </div>
+        <div class="doc-card uploaded" id="doc-Good Moral Certificate">
+          <h4>Good Moral Certificate</h4>
+          <p class="status">❌ Not Uploaded</p>
+          <p class="remarks">Remarks: Document received and approved.</p>
+        </div>
+        <div class="doc-card not-uploaded" id="doc-1x1 ID Photo">
+          <h4>1x1 ID Photo</h4>
+          <p class="status">❌ Not Uploaded</p>
+          <p class="remarks">Remarks: ID photo is required for school ID.</p>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="section">
+      <h3>📚 Available Programs / Sections</h3>
+      <div class="program-list">
+        <div class="program-item">STE</div>
+        <div class="program-item">ICT</div>
+        <div class="program-item">SPA</div>
+        <div class="program-item">Pilot Section</div>
+        <div class="program-item">Regular Section</div>
+      </div>
+    </div>
+ 
+    <div class="section">
+      <h3>📖 About Aliaga National High School</h3>
+      <div class="info-box">
+        <p>Aliaga National High School (ANHS) is a public secondary school located in Aliaga, Nueva Ecija, Philippines. Committed to academic excellence and holistic student development, ANHS offers programs such as STE, ICT, and SPA. The school fosters values of discipline, resilience, and excellence through quality education and student‑centered activities.</p>
+      </div>
+    </div>
+ 
+    <div class="footer">&copy; 2026 Aliaga National High School | Enrollment System</div>
+  </div>
+ 
+  <script>
+    const profile = JSON.parse(localStorage.getItem("userProfile"));
+    const userEmail = localStorage.getItem("userEmail");
+    const userName = localStorage.getItem("userName");
+ 
+    document.getElementById("welcomeMessage").textContent = "Welcome, " + (userName || "Student") + "!";
+    document.getElementById("profileName").textContent = userName || "-";
+    document.getElementById("profileEmail").textContent = userEmail || "-";
+ 
+    if (profile) {
+      document.getElementById("profileGrade").textContent = profile.grade;
+      document.getElementById("profileLRN").textContent = profile.lrn;
+      document.getElementById("profileContact").textContent = profile.contact;
+    }
+ 
+    function toggleUpload() {
+      const panel = document.getElementById("uploadOptions");
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+    }
+ 
+    let currentUploadTarget = null;
+ 
+    function triggerUpload(docName) {
+      currentUploadTarget = docName;
+      document.getElementById("fileInput").click();
+    }
+ 
+    function handleFile(event) {
+      const file = event.target.files[0];
+      if (!file || !currentUploadTarget) return;
+ 
+      const docCard = document.getElementById(`doc-${currentUploadTarget}`);
+      if (docCard) {
+        docCard.classList.remove("not-uploaded");
+        docCard.classList.add("uploaded");
+        docCard.querySelector(".status").textContent = "✅ Uploaded";
+        docCard.querySelector(".remarks").textContent = "Remarks: File uploaded and pending review.";
+      }
+ 
+      event.target.value = "";
+      currentUploadTarget = null;
+    }
+ 
+    function logout() {
+      localStorage.clear();
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
